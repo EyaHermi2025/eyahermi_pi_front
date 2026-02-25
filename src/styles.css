@@ -1,1 +1,73 @@
-/* You can add global styles to this file, and also import other style files */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom global styles */
+@layer base {
+  html {
+    font-family: 'Outfit', 'Inter', system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #F7EDE2;
+    color: #2D5757;
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-[#2D5757] text-[#F7EDE2] font-black text-[10px] uppercase tracking-[0.2em] py-4 px-8 rounded-2xl transition-all duration-500 shadow-xl hover:bg-[#1a3a3a] hover:scale-105 active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply bg-white border border-[#2D5757]/10 text-[#2D5757]/60 font-black text-[10px] uppercase tracking-[0.2em] py-4 px-8 rounded-2xl transition-all duration-500 hover:border-[#2D5757]/30 hover:text-[#2D5757] hover:shadow-md;
+  }
+
+  .card {
+    @apply bg-white rounded-[3rem] shadow-2xl border border-black/5 p-12 transition-all duration-700 hover:shadow-[0_40px_80px_-15px_rgba(45, 87, 87, 0.15)] hover:-translate-y-2;
+  }
+
+  .badge-status {
+    @apply px-4 py-2 bg-[#2D5757]/5 text-[#2D5757] text-[9px] font-black uppercase tracking-widest rounded-full border border-[#2D5757]/10;
+  }
+
+  .nav-link {
+    @apply text-[#F7EDE2]/60 font-black text-[10px] uppercase tracking-[0.2em] hover:text-[#F7EDE2] transition-colors relative after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-0 after:h-[2px] after:bg-[#F7EDE2] after:transition-all hover:after:w-full;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+
+    50% {
+      transform: translateY(-20px) rotate(1deg);
+    }
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 4s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+
+    0%,
+    100% {
+      opacity: 1;
+      filter: brightness(1);
+    }
+
+    50% {
+      opacity: 0.8;
+      filter: brightness(1.1);
+    }
+  }
+}
